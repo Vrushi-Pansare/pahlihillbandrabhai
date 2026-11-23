@@ -19,37 +19,32 @@ import { APP_CONFIG } from '../../configs/constants';
 })
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('heroVideo') heroVideo!: ElementRef<HTMLVideoElement>;
-  @ViewChild('foodVideo') foodVideo!: ElementRef<HTMLVideoElement>;
+  @ViewChild('privateHireCardVideo') privateHireCardVideo!: ElementRef<HTMLVideoElement>;
   @ViewChild('speakeasyVideo') speakeasyVideo!: ElementRef<HTMLVideoElement>;
   @ViewChildren('carouselVideo') carouselVideos!: QueryList<ElementRef<HTMLVideoElement>>;
   mobileVideoUrl =
     APP_CONFIG.homeMobileVideoUrl || 'assets/Home/hero-mix-mobile.mp4';
   desktopVideoUrl =
     APP_CONFIG.homeDesktopVideoUrl || 'assets/Home/hero-mix-desktop.mp4';
-  foodMobileVideoUrl =
-    APP_CONFIG.foodMobileVideoUrl || 'assets/Home/food-mobile.mp4';
-  foodDesktopVideoUrl =
-    APP_CONFIG.foodDesktopVideoUrl || 'assets/Home/food-desktop.mp4';
-  // Carousel data
+  // Carousel data. `video` is optional — a slide without one shows only its
+  // image. The card's bullet list is rendered from this same array.
   activeSlide = 0;
-  slides = [
+  slides: { name: string; img: string; video?: string }[] = [
     {
-      name: 'Lamb Kothu Roti',
-      img: 'assets/Home/lamb-kothu-roti.webp',
-      video:
-        'https://pahlihillbandrabhai.com/__l5e/assets-v1/4cb3b530-eb52-4754-abda-d8dfeea0668e/lamb-kothu-roti.mp4',
+      name: 'Amritsari Fish Fry',
+      img: 'assets/Home/amritsari-fish-fry.jpg',
     },
     {
-      name: 'Sweet Potato Chaat',
-      img: 'assets/Home/sweet-potato-chaat.webp',
-      video:
-        'https://pahlihillbandrabhai.com/__l5e/assets-v1/a05a2844-62dc-4020-9fb5-783e931ea0c8/chicory-chaat.mp4',
+      name: 'Guntoor Fried Chicken',
+      img: 'assets/Home/guntoor-fried-chicken.jpg',
     },
     {
-      name: 'Chilli Cheese Dosa',
-      img: 'assets/Home/chilli-cheese-dosa.webp',
-      video:
-        'https://pahlihillbandrabhai.com/__l5e/assets-v1/06fad0b4-cdea-4191-b07a-27a714532c0a/chilli-cheese-dosa.mp4',
+      name: 'Kulfi Katife',
+      img: 'assets/Home/kulfi-katife.jpg',
+    },
+    {
+      name: 'Prawns Koliwada',
+      img: 'assets/Home/prawns-koliwada.jpg',
     },
     // {
     //   name: 'Rabdi Tres Leches',
@@ -79,7 +74,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   ngAfterViewInit() {
     const videos = [
       this.heroVideo?.nativeElement,
-      this.foodVideo?.nativeElement,
+      this.privateHireCardVideo?.nativeElement,
       this.speakeasyVideo?.nativeElement,
     ].filter((v): v is HTMLVideoElement => Boolean(v));
 
@@ -125,10 +120,11 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
 
   updateCarouselPlayback() {
     if (!this.carouselVideos) return;
-    const vids = this.carouselVideos.toArray();
-    vids.forEach((vidRef, index) => {
+    // Match on data-slide, not list position: slides without a video render
+    // no <video>, so the QueryList index can differ from the slide index.
+    this.carouselVideos.forEach((vidRef) => {
       const video = vidRef.nativeElement;
-      if (index === this.activeSlide) {
+      if (Number(video.dataset['slide']) === this.activeSlide) {
         video.muted = true;
         video.play().catch(() => {});
       } else {

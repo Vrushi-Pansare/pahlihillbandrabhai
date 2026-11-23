@@ -359,20 +359,23 @@
               class="card-carousel-img"
               [style.opacity]="activeSlide === idx ? 1 : 0"
             />
-            <video
-              #carouselVideo
-              [src]="slide.video"
-              [poster]="slide.img"
-              muted
-              [muted]="true"
-              loop
-              playsinline
-              disablePictureInPicture
-              preload="none"
-              class="card-carousel-video"
-              [style.opacity]="activeSlide === idx ? 1 : 0"
-              [style.pointer-events]="activeSlide === idx ? 'auto' : 'none'"
-            ></video>
+            @if (slide.video) {
+              <video
+                #carouselVideo
+                [src]="slide.video"
+                [poster]="slide.img"
+                [attr.data-slide]="idx"
+                muted
+                [muted]="true"
+                loop
+                playsinline
+                disablePictureInPicture
+                preload="none"
+                class="card-carousel-video"
+                [style.opacity]="activeSlide === idx ? 1 : 0"
+                [style.pointer-events]="activeSlide === idx ? 'auto' : 'none'"
+              ></video>
+            }
           }
           <!-- Indicator dots -->
           <div class="carousel-dots">
@@ -394,14 +397,9 @@
           <h3 class="card-heading">New on the Menu</h3>
           <p class="card-desc">Every month we aim to launch a new dish.</p>
           <ul class="card-list">
-            <li><span class="bullet">✦</span> Chicory Chaat</li>
-            <li><span class="bullet">✦</span> Benne Dosa Tacos</li>
-            <li><span class="bullet">✦</span> Lamb Kothu Roti</li>
-            <li><span class="bullet">✦</span> Rabdi Tres Leches</li>
-            <li><span class="bullet">✦</span> Beetroot Seekh Kakori</li>
-            <li>
-              <span class="bullet">✦</span> Pahli Hill Coastal Harvest Salad
-            </li>
+            @for (slide of slides; track slide.name) {
+              <li><span class="bullet">✦</span> {{ slide.name }}</li>
+            }
           </ul>
           <span class="card-link-text">
             SEE WHAT'S NEW
@@ -470,45 +468,36 @@
         </div>
       </a>
 
-      <!-- Card 3: Cinema Menu -->
-      <div class="latest-card card-cinema" style="cursor: default">
+      <!-- Card 3: Private & Semi-Private Hire -->
+      <a routerLink="/private-hires" class="latest-card card-private-hire">
         <div class="card-media-wrapper">
           <video
-            #foodVideo
+            #privateHireCardVideo
+            src="assets/Home/private-hire-card.mp4"
+            poster="assets/Home/semi-private-hire.jpeg"
             muted
             [muted]="true"
             loop
             playsinline
-            webkit-playsinline="true"
-            x5-playsinline="true"
-            disablepictureinpicture=""
+            disablePictureInPicture
             preload="none"
-            poster="assets/Home/food-poster.jpg"
             class="card-video"
-          >
-            <!-- Desktop / PC Video -->
-            <source
-              [src]="foodDesktopVideoUrl"
-              type="video/mp4"
-              media="(min-width: 768px)"
-            />
-            <!-- Mobile / Phone Video -->
-            <source
-              [src]="foodMobileVideoUrl"
-              type="video/mp4"
-            />
-          </video>
+          ></video>
         </div>
 
         <div class="card-content">
-          <span class="card-tag">A WORLD FIRST IN HOSPITALITY TECH</span>
-          <h3 class="card-heading">Cinema Menu, AI & Allergen Filters</h3>
+          <span class="card-tag">CELEBRATE AT PAHLI HILL</span>
+          <h3 class="card-heading">
+            Private & semi-private hire for every occasion.
+          </h3>
           <p class="card-desc">
-            Cinema Menu where you can see the menu like reels — check out all
-            three features on our website, a first in London hospitality tech.
+            From intimate gatherings and milestone celebrations to lively
+            private parties, we have a space for it all. Enjoy bespoke menus
+            featuring regional Indian flavours, signature cocktails and
+            thoughtfully tailored experiences.
           </p>
           <span class="card-link-text">
-            COMING SOON
+            CLICK TO ENQUIRE
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="14"
@@ -526,7 +515,7 @@
             </svg>
           </span>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
