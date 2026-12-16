@@ -41,13 +41,6 @@ export class AboutUsComponent implements OnInit, OnDestroy {
         'Energetic restaurant manager driven by resilience, momentum, people, and solutions.',
     },
     {
-      name: 'Rose',
-      role: 'Reservations Manager',
-      image: 'assets/team/rose.jpg',
-      description:
-        'Ambitious FOH professional with warmth, drive, leadership, poise and acumen.',
-    },
-    {
       name: 'Guru',
       role: 'Bar Manager',
       image:
@@ -57,7 +50,7 @@ export class AboutUsComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Yash',
-      role: 'Bandra Bhai Manager',
+      role: 'Assistant General Manager',
       image: 'assets/team/yash.jpg',
       description:
         'Warm, grounded hospitality manager shaped by family, service, and ambition.',
@@ -75,18 +68,6 @@ export class AboutUsComponent implements OnInit, OnDestroy {
       image: 'assets/team/sanam.jpg',
       description:
         'A skilled chef known for consistency, focus and calm under pressure.',
-    },
-    {
-      name: 'Baptista Barreto',
-      role: 'Chef de Partie',
-      image: 'assets/team/Baptista Barreto.png',
-      description: '',
-    },
-    {
-      name: 'Anitha Roadrigas',
-      role: 'Commi',
-      image: 'assets/team/Anitha Roadrigas.png',
-      description: '',
     },
     {
       name: 'Will',

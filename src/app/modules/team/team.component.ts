@@ -71,20 +71,6 @@ export class TeamComponent {
         'They go from zero to full momentum in seconds and love skating.',
     },
     {
-      name: 'Rose',
-      role: 'Reservations Manager',
-      image: 'assets/team/rose.jpg',
-      description:
-        'Ambitious FOH professional with warmth, drive, leadership, poise and acumen.',
-      bio: 'Ambitious FOH professional with warmth, drive, leadership, poise and acumen.',
-      experience:
-        'Mary Rose holds an MSc in International Business Management from Coventry University and a finance-focused business degree from Mumbai University, both with distinction, alongside a CMI Level 7 qualification in strategic management and leadership practices.',
-      whatGotThemIn:
-        'Childhood visits to a dosa restaurant in Mumbai, where the rush of service and ringing kitchen bells filled the room with energy, sparked her early love for hospitality and led her to seize the opportunity in the UK.',
-      funFact:
-        'Outside the restaurant, she is also a YouTuber with a creative side.',
-    },
-    {
       name: 'Guru',
       role: 'Bar Manager',
       image:
@@ -101,7 +87,7 @@ export class TeamComponent {
     },
     {
       name: 'Yash',
-      role: 'Bandra Bhai Manager',
+      role: 'Assistant General Manager',
       image: 'assets/team/yash.jpg',
       description:
         'Warm, grounded hospitality manager shaped by family, service, and ambition.',
@@ -140,26 +126,6 @@ export class TeamComponent {
         'A passion for food, teamwork and the energy of kitchen service inspired the journey into hospitality.',
       funFact:
         'He has also worked in banking, billing and teaching before becoming a chef.',
-    },
-    {
-      name: 'Baptista Barreto',
-      role: 'Chef de Partie',
-      image: 'assets/team/Baptista Barreto.png',
-      description: '',
-      bio: '',
-      experience: '',
-      whatGotThemIn: '',
-      funFact: '',
-    },
-    {
-      name: 'Anitha Roadrigas',
-      role: 'Commi',
-      image: 'assets/team/Anitha Roadrigas.png',
-      description: '',
-      bio: '',
-      experience: '',
-      whatGotThemIn: '',
-      funFact: '',
     },
     {
       name: 'Will',
