@@ -35,7 +35,7 @@ export class AboutUsComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Nikhil',
-      role: 'Restaurant Manager',
+      role: 'Business Development Manager',
       image: 'assets/team/nikhil.jpg',
       description:
         'Energetic restaurant manager driven by resilience, momentum, people, and solutions.',
